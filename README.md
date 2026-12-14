@@ -14,17 +14,17 @@ From [Creative Video Tips](https://creativevideotips.com), created by Chadwick. 
 
 ## Install
 
-1. Install LTX Inpaint Still, LTX Inpaint Video or LTX Alpha Gen and run its Setup, if you haven't already.
-2. Download this repository (Code > Download ZIP) and unzip it.
-3. Quit Resolve. In Terminal, run the installer from the unzipped folder:
+**LTX Extend Edit is an add-on.** First install [LTX Alpha Gen](https://github.com/creativevideotips/cvt-ltx-alpha-gen), [LTX Inpaint Still](https://github.com/creativevideotips/cvt-ltx-inpaint-still) or [LTX Inpaint Video](https://github.com/creativevideotips/cvt-ltx-inpaint-video) and run its Setup, which downloads the LTX-2.5 model. If one of them already works on your Mac, skip this.
 
-```bash
-zsh ~/Downloads/cvt-ltx-extend-edit-main/install.sh
-```
+Then:
 
-It copies the script into Resolve's Scripts folder (`Fusion/Scripts/Utility`) and the LTX worker into `~/Library/Application Support/Creative Video Tips/LTX Extend Edit/`, then checks that an LTX runtime is there.
+1. Download **[LTXExtendEdit-1.09.pkg](https://github.com/creativevideotips/cvt-ltx-extend-edit/releases/latest)** from the latest release, with the **[PDF guide](LTX_Extend_Edit_Guide.pdf)**.
+2. Quit Resolve and double-click the pkg. It is signed and notarized by Apple. It installs the script for every user of the Mac in `/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Utility/`, and its LTX worker in `/Library/Application Support/Creative Video Tips/LTX Extend Edit/`.
+3. Start Resolve. The script is under Workspace > Scripts > cvt_ltx_extend_edit.
 
-4. Start Resolve. The script is under Workspace > Scripts > cvt_ltx_extend_edit.
+If no LTX model is found, the script says so as soon as you run it.
+
+**Without the installer:** download this repository (Code > Download ZIP), unzip it, quit Resolve and run `zsh ~/Downloads/cvt-ltx-extend-edit-main/install.sh`. It installs the same files for your user only, in `~/Library/...`, and checks that an LTX runtime is there.
 
 ## Using it
 
@@ -68,8 +68,8 @@ Like the other LTX tools: one LTX model at a time, enough free memory before the
 
 | What | Where |
 |---|---|
-| Script | `~/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Utility/` |
-| Worker | `~/Library/Application Support/Creative Video Tips/LTX Extend Edit/worker/` |
+| Script | `/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Utility/` (pkg), or the same under `~/Library` (install.sh) |
+| Worker | `/Library/Application Support/Creative Video Tips/LTX Extend Edit/worker/` (pkg), or the same under `~/Library` (install.sh) |
 | Log | `~/.cache/ltx-extend-edit/worker.log` (your prompt is never written to it) |
 | Settings | `~/.cvt/ltx_extend_edit.json` |
 

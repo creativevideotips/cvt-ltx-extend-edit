@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # ---------------------------------------------------------------------------
-# cvt_ltx_extend_edit_v1.08
+# cvt_ltx_extend_edit_v1.09
 #
 # From Creative Video Tips (CVT)
 # Created by Chadwick  |  https://creativevideotips.com
@@ -74,11 +74,15 @@
 #        in the Mac's process list, and the working folder in ~/.cache is
 #        private to you (Resolve can start scripts with files open to all).
 #
-# Install location: Fusion/Scripts/Utility/Timeline  (Workspace > Scripts)
-# The LTX worker is installed by cvtLTXExtendEdit/install.sh.
+# v1.09: also finds the LTX worker where the installer (pkg) puts it, in
+#        /Library/Application Support/Creative Video Tips/LTX Extend Edit.
+#
+# Install location: Fusion/Scripts/Utility/Timeline  (Workspace > Scripts); the installer
+#   (pkg) puts it in /Library/.../Fusion/Scripts/Utility for all users
+# The LTX worker comes with it in the installer (pkg), or from install.sh.
 # ---------------------------------------------------------------------------
 """
-cvt_ltx_extend_edit_v1.08.py
+cvt_ltx_extend_edit_v1.09.py
 ============================
 
 LTX Extend Edit: adds generated frames before or after a clip, for a cut or a
@@ -104,7 +108,7 @@ import threading
 import time
 
 SCRIPT_TITLE = "LTX Extend Edit"   # prefix for printed messages and window titles
-VERSION = "1.08"                   # keep in sync with the filename, header and docstring
+VERSION = "1.09"                   # keep in sync with the filename, header and docstring
 SCRIPT_NAME = "ltx_extend_edit"    # settings file name, no version in it
 BRAND = "Creative Video Tips"      # shown at the end of every window title
 
@@ -113,6 +117,7 @@ MAIN_H = 396       # measured in Resolve 2026-12-13: 420 with the title bar, not
 HOME = os.path.expanduser("~")
 WORKER_DIRS = [
     os.path.join(HOME, "Library", "Application Support", "Creative Video Tips", "LTX Extend Edit", "worker"),
+    "/Library/Application Support/Creative Video Tips/LTX Extend Edit/worker",  # the installer's (pkg) place
     os.path.join(HOME, "Documents", "CVT Templates", "cvtLTXExtendEdit", "worker"),
 ]
 WORKER_FILE = "ltx_extend_worker.py"
@@ -951,8 +956,11 @@ def extend(resolve_app, project, timeline, clip, options, progress, plan):
     conf = read_conf(LTX_CONFIGS)
     worker = worker_dir()
     if not conf or not worker:
-        raise Stopped("The LTX runtime or this tool's worker was not found. Install an LTX tool (Inpaint Still or "
-                      "Inpaint Video) and run cvtLTXExtendEdit/install.sh.")
+        if not conf:
+            raise Stopped("No LTX model was found on this Mac. LTX Extend Edit is an add-on: it uses the model that "
+                          "LTX Alpha Gen, LTX Inpaint Still or LTX Inpaint Video downloads. Install one of them and "
+                          "run its Setup first.")
+        raise Stopped("This tool's LTX worker was not found. Run the LTX Extend Edit installer again.")
     # What can be shown to the model: about a second of real frames, all inside the media.
     contexts = {}
     for end in ends:
@@ -1277,7 +1285,7 @@ def main():
         return 1
     plan = load_plan()
     if plan is None:
-        print("%s: the LTX Extend Edit worker is not installed. Run cvtLTXExtendEdit/install.sh." % SCRIPT_TITLE)
+        print("%s: the LTX Extend Edit worker is not installed. Run the LTX Extend Edit installer again." % SCRIPT_TITLE)
         return 1
     item, problem = selected_clip(timeline)
     clip = None
@@ -1287,6 +1295,13 @@ def main():
     if clip is None:
         print("%s: %s" % (SCRIPT_TITLE, problem))
         show_result(fusion.UIManager, get_bmd().UIDispatcher(fusion.UIManager), "Nothing to extend", [problem])
+        return 1
+    if not read_conf(LTX_CONFIGS):  # an add-on: the model comes with another LTX tool, so say so before the window
+        problem = ("No LTX model was found on this Mac. LTX Extend Edit is an add-on: it uses the model that LTX "
+                   "Alpha Gen, LTX Inpaint Still or LTX Inpaint Video downloads. Install one of them and run its "
+                   "Setup first.")
+        print("%s: %s" % (SCRIPT_TITLE, problem))
+        show_result(fusion.UIManager, get_bmd().UIDispatcher(fusion.UIManager), "LTX model needed", [problem])
         return 1
     settings = load_settings()
     options, ui, disp = show_window(resolve_app, project, timeline, clip, settings, plan)
