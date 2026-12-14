@@ -1,0 +1,11 @@
+LTX Extend Edit
+Copyright (c) 2026 Chadwick, Creative Video Tips (creativevideotips.com)
+
+This project is licensed under the Mozilla Public License, version 2.0 (see LICENSE).
+
+worker/ltxee/memory.py comes from LTX Inpaint Video (Creative Video Tips, 2026, MPL 2.0), which builds on
+the DaVinci Resolve port of LTX Alpha Gen OFX for Flame (Copyright (c) 2026 Jan Klier, maintained by
+Logik.tv, MPL 2.0).
+
+The LTX model code and weights are not part of this project; they are downloaded by each user under the
+LTX-2.x Community License (the LTX tools' Setup does this).
