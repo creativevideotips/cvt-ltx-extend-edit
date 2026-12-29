@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # ---------------------------------------------------------------------------
-# cvt_ltx_extend_edit_v1.10
+# cvt_ltx_extend_edit_v1.11
 #
 # From Creative Video Tips (CVT)
 # Created by Chadwick  |  https://creativevideotips.com
@@ -79,13 +79,16 @@
 #
 # v1.10: the new frames are saved as DWAA 45 EXRs instead of DWAB 45: same
 #        picture and size, faster to write and to play back.
+# v1.11: fixed a fault that could put a faint second copy of the picture, and a hard vertical edge, in the
+#        new frames. Takes made with earlier versions can have it: look at them, and make them again if so.
+#        The render job of the real frames no longer stays in the Deliver queue now and then.
 #
 # Install location: Fusion/Scripts/Utility/Timeline  (Workspace > Scripts); the installer
 #   (pkg) puts it in /Library/.../Fusion/Scripts/Utility for all users
 # The LTX worker comes with it in the installer (pkg), or from install.sh.
 # ---------------------------------------------------------------------------
 """
-cvt_ltx_extend_edit_v1.10.py
+cvt_ltx_extend_edit_v1.11.py
 ============================
 
 LTX Extend Edit: adds generated frames before or after a clip, for a cut or a
@@ -111,7 +114,7 @@ import threading
 import time
 
 SCRIPT_TITLE = "LTX Extend Edit"   # prefix for printed messages and window titles
-VERSION = "1.10"                   # keep in sync with the filename, header and docstring
+VERSION = "1.11"                   # keep in sync with the filename, header and docstring
 SCRIPT_NAME = "ltx_extend_edit"    # settings file name, no version in it
 BRAND = "Creative Video Tips"      # shown at the end of every window title
 
@@ -830,7 +833,10 @@ def render_context(resolve_app, project, timeline, record_in, record_out, folder
                     break
                 time.sleep(0.2)
         if job:
-            project.DeleteRenderJob(job)
+            for _ in range(25):  # refused for a moment after a render ends (a job was left in the queue 2026-12-29)
+                if project.DeleteRenderJob(job):
+                    break
+                time.sleep(0.2)
         colors.restore()
         if saved:
             project.LoadRenderPreset(RESTORE_PRESET)

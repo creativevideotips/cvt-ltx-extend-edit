@@ -33,6 +33,7 @@ import traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np  # noqa: E402
 
+from ltxee import encoder as encoder_repair  # noqa: E402
 from ltxee import frames as pictures  # noqa: E402
 from ltxee import memory, plan  # noqa: E402
 
@@ -135,6 +136,7 @@ class Model:
 
         def run(encoder):  # noqa: ANN001, ANN202
             pix = torch.from_numpy(frames).permute(3, 0, 1, 2)[None].to(self.device, torch.bfloat16) * 2 - 1
+            encoder_repair.repair(encoder)  # or the picture can come back with a ghost of itself (v1.11)
             latent = encoder.tiled_encode(pix, TileSizeConfig.default())
             need = VideoLatentShape.from_pixel_shape(shape, scale_factors=encoder.video_scale_factors).frames
             return _conform_latent_length(latent, need)

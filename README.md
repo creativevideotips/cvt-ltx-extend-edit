@@ -18,7 +18,7 @@ From [Creative Video Tips](https://creativevideotips.com), created by Chadwick. 
 
 Then:
 
-1. Download **[LTXExtendEdit-1.10.pkg](https://github.com/creativevideotips/cvt-ltx-extend-edit/releases/latest)** from the latest release, with the **[PDF guide](LTX_Extend_Edit_Guide.pdf)**.
+1. Download **[LTXExtendEdit-1.11.pkg](https://github.com/creativevideotips/cvt-ltx-extend-edit/releases/latest)** from the latest release, with the **[PDF guide](LTX_Extend_Edit_Guide.pdf)**.
 2. Quit Resolve and double-click the pkg. It is signed and notarized by Apple. It installs the script for every user of the Mac in `/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Utility/`, and its LTX worker in `/Library/Application Support/Creative Video Tips/LTX Extend Edit/`.
 3. Start Resolve. The script is under Workspace > Scripts > cvt_ltx_extend_edit.
 
