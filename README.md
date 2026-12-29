@@ -18,7 +18,7 @@ From [Creative Video Tips](https://creativevideotips.com), created by Chadwick. 
 
 Then:
 
-1. Download **[LTXExtendEdit-1.09.pkg](https://github.com/creativevideotips/cvt-ltx-extend-edit/releases/latest)** from the latest release, with the **[PDF guide](LTX_Extend_Edit_Guide.pdf)**.
+1. Download **[LTXExtendEdit-1.10.pkg](https://github.com/creativevideotips/cvt-ltx-extend-edit/releases/latest)** from the latest release, with the **[PDF guide](LTX_Extend_Edit_Guide.pdf)**.
 2. Quit Resolve and double-click the pkg. It is signed and notarized by Apple. It installs the script for every user of the Mac in `/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Utility/`, and its LTX worker in `/Library/Application Support/Creative Video Tips/LTX Extend Edit/`.
 3. Start Resolve. The script is under Workspace > Scripts > cvt_ltx_extend_edit.
 
@@ -45,7 +45,7 @@ The clip can run at another frame rate than the timeline (23.976 on a 24 fps tim
 Everything goes in a bin `VFX/LTX Extend` (inside your FINISHING bin if you have one):
 
 - **Timelines**: a new timeline `<timeline>_<clip>_extend` at the clip's frame rate and resolution: the part of the clip your edit uses, the real frames up to the end (or start) of the media, then the new frames. More takes go on V2, V3 ... at the same place.
-- **Generated Footage**: each take as an EXR sequence, `<clip>_LTXext_tail_v001`. The frame numbers carry on the clip's timecode, so match frame and conform line up. Files are half-float EXR, DWAB compressed, in your project's media location under `VFX/LTX Extend/`. Earlier takes are never replaced.
+- **Generated Footage**: each take as an EXR sequence, `<clip>_LTXext_tail_v001`. The frame numbers carry on the clip's timecode, so match frame and conform line up. Files are half-float EXR, DWAA compressed, in your project's media location under `VFX/LTX Extend/`. Earlier takes are never replaced.
 - **Compound Clips**: the clip and its first take as one compound clip with the clip's timecode. Cut it into your edit like any clip and put a transition over the join.
 
 The clip's grade is copied onto the new frames. They are made from the ungraded picture, so the grade fits them as it fits the clip.

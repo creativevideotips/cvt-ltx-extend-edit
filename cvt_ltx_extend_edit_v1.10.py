@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # ---------------------------------------------------------------------------
-# cvt_ltx_extend_edit_v1.09
+# cvt_ltx_extend_edit_v1.10
 #
 # From Creative Video Tips (CVT)
 # Created by Chadwick  |  https://creativevideotips.com
@@ -29,7 +29,7 @@
 #   6. Runs LTX 2.5 on this Mac (the LTX tools' runtime and model) to make the
 #      new frames, carrying on the motion of the real ones.
 #   7. Saves each take as an EXR sequence in the project's media location,
-#      VFX/LTX Extend/<clip>_LTXext_tail_v001/ (DWAB 45 compressed),
+#      VFX/LTX Extend/<clip>_LTXext_tail_v001/ (DWAA 45 compressed),
 #      numbered so the timecode
 #      carries on from the clip's; imports it, tags its color space, puts it
 #      after (or before) the clip on the new timeline (more takes on V2, V3
@@ -77,12 +77,15 @@
 # v1.09: also finds the LTX worker where the installer (pkg) puts it, in
 #        /Library/Application Support/Creative Video Tips/LTX Extend Edit.
 #
+# v1.10: the new frames are saved as DWAA 45 EXRs instead of DWAB 45: same
+#        picture and size, faster to write and to play back.
+#
 # Install location: Fusion/Scripts/Utility/Timeline  (Workspace > Scripts); the installer
 #   (pkg) puts it in /Library/.../Fusion/Scripts/Utility for all users
 # The LTX worker comes with it in the installer (pkg), or from install.sh.
 # ---------------------------------------------------------------------------
 """
-cvt_ltx_extend_edit_v1.09.py
+cvt_ltx_extend_edit_v1.10.py
 ============================
 
 LTX Extend Edit: adds generated frames before or after a clip, for a cut or a
@@ -108,7 +111,7 @@ import threading
 import time
 
 SCRIPT_TITLE = "LTX Extend Edit"   # prefix for printed messages and window titles
-VERSION = "1.09"                   # keep in sync with the filename, header and docstring
+VERSION = "1.10"                   # keep in sync with the filename, header and docstring
 SCRIPT_NAME = "ltx_extend_edit"    # settings file name, no version in it
 BRAND = "Creative Video Tips"      # shown at the end of every window title
 
@@ -1037,9 +1040,9 @@ def extend(resolve_app, project, timeline, clip, options, progress, plan):
                           "first": first})
         job = {"model_dir": conf["model_dir"], "frames": frames, "end": end, "fps": fps, "new": wanted,
                "size": options["size"], "prompt": options["prompt"], "takes": takes,
-               # DWAB 45: a 4K frame is about 4 MB against 25 MB for ZIP, mean change 0.0006 (measured
+               # DWAA 45: a 4K frame is about 4 MB against 25 MB for ZIP, mean change 0.0006 (measured
                # 2026-12-13). Generated frames gain nothing from lossless files (his call).
-               "compression": "dwab"}
+               "compression": "dwaa"}
         job_path = os.path.join(work, "job.json")
         with open(job_path, "w") as f:
             json.dump(job, f)

@@ -87,13 +87,14 @@ def read_sequence(paths: list[str]) -> np.ndarray:
     return np.stack(frames)
 
 
-def write_exr(path: str, rgb: np.ndarray, metadata: dict[str, str] | None = None, compression: str = "dwab") -> None:
-    """Half-float RGB, DWAB 45 compressed (ZIP if asked: the real frames read back in tests), written to a temporary name first so a half-written file
+def write_exr(path: str, rgb: np.ndarray, metadata: dict[str, str] | None = None, compression: str = "dwaa") -> None:
+    """Half-float RGB, DWAA 45 compressed (ZIP if asked: the real frames read back in tests), written to a temporary name first so a half-written file
     is never seen."""
     import OpenEXR
 
-    if compression == "dwab":
-        header = {"compression": OpenEXR.DWAB_COMPRESSION, "dwaCompressionLevel": 45.0}
+    if compression in ("dwaa", "dwab"):
+        method = OpenEXR.DWAA_COMPRESSION if compression == "dwaa" else OpenEXR.DWAB_COMPRESSION
+        header = {"compression": method, "dwaCompressionLevel": 45.0}
     else:
         header = {"compression": OpenEXR.ZIP_COMPRESSION}
     header["type"] = OpenEXR.scanlineimage

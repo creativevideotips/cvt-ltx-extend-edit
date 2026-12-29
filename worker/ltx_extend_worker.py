@@ -230,7 +230,7 @@ def run_job(job: dict) -> None:
             meta = {"LTXExtendEdit": f"{end} seed {take['seed']} {size}"}
             for i, frame in enumerate(new):
                 pictures.write_exr(pictures.frame_path(take["folder"], take["name"], first + i, last), frame, meta,
-                                   job.get("compression", "dwab"))
+                                   job.get("compression", "dwaa"))
             emit("take", index, take["folder"])
             emit("info", f"take {index + 1} in {time.time() - t0:.0f} s, lowest free memory {watch.lowest:.0f} GB")
     finally:
